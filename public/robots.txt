@@ -1,0 +1,14 @@
+# ZenFlow - Tai Chi Meditation & Learning App
+# https://zenflow.app
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://zenflow.app/sitemap.xml
+
+# Disallow admin/private areas (none currently)
+# Disallow: /admin/
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1

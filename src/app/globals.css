@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+/* ZenFlow Design System */
+/* Dark mode is PRIMARY - optimized for meditation and video content */
+
+@theme {
+  /* Animation durations - Tai Chi appropriate: slow and flowing */
+  --animation-fast: 200ms;
+  --animation-normal: 400ms;
+  --animation-slow: 600ms;
+
+  /* Easing - smooth and flowing, never bouncy */
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Colors - Dark mode (PRIMARY) */
+  --color-background-dark: hsl(220, 15%, 8%);
+  --color-surface-1-dark: hsl(220, 14%, 12%);
+  --color-surface-2-dark: hsl(220, 13%, 17%);
+  --color-surface-3-dark: hsl(220, 12%, 22%);
+  --color-border-dark: hsl(220, 12%, 22%);
+  --color-border-subtle-dark: hsl(220, 12%, 18%);
+  --color-text-primary-dark: hsl(220, 14%, 92%);
+  --color-text-secondary-dark: hsl(220, 9%, 60%);
+  --color-text-muted-dark: hsl(220, 9%, 45%);
+
+  /* Colors - Light mode */
+  --color-background-light: hsl(45, 20%, 96%);
+  --color-surface-1-light: hsl(0, 0%, 100%);
+  --color-surface-2-light: hsl(45, 15%, 92%);
+  --color-surface-3-light: hsl(45, 15%, 88%);
+  --color-border-light: hsl(220, 13%, 85%);
+  --color-border-subtle-light: hsl(220, 13%, 90%);
+  --color-text-primary-light: hsl(220, 14%, 11%);
+  --color-text-secondary-light: hsl(220, 9%, 40%);
+  --color-text-muted-light: hsl(220, 9%, 55%);
+
+  /* Brand colors */
+  --color-jade: hsl(160, 45%, 45%);
+  --color-jade-dark: hsl(160, 45%, 35%);
+  --color-jade-light: hsl(160, 45%, 55%);
+  --color-jade-muted: hsl(160, 25%, 25%);
+  --color-jade-subtle: hsl(160, 45%, 90%);
+  
+  --color-stone: hsl(35, 30%, 65%);
+  --color-stone-dark: hsl(35, 30%, 50%);
+  --color-stone-light: hsl(35, 30%, 75%);
+  --color-stone-subtle: hsl(35, 30%, 90%);
+}
+
+/* Base styles */
+:root {
+  --background: var(--color-background-dark);
+  --surface-1: var(--color-surface-1-dark);
+  --surface-2: var(--color-surface-2-dark);
+  --surface-3: var(--color-surface-3-dark);
+  --border: var(--color-border-dark);
+  --border-subtle: var(--color-border-subtle-dark);
+  --text-primary: var(--color-text-primary-dark);
+  --text-secondary: var(--color-text-secondary-dark);
+  --text-muted: var(--color-text-muted-dark);
+  
+  color-scheme: dark;
+}
+
+.light {
+  --background: var(--color-background-light);
+  --surface-1: var(--color-surface-1-light);
+  --surface-2: var(--color-surface-2-light);
+  --surface-3: var(--color-surface-3-light);
+  --border: var(--color-border-light);
+  --border-subtle: var(--color-border-subtle-light);
+  --text-primary: var(--color-text-primary-light);
+  --text-secondary: var(--color-text-secondary-light);
+  --text-muted: var(--color-text-muted-light);
+  
+  color-scheme: light;
+}
+
+/* Global styles */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-jade);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: hsl(160, 45%, 45%, 0.3);
+  color: var(--text-primary);
+}
+
+/* Scrollbar styling (webkit) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Video player fullscreen fixes */
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+/* Touch improvements for mobile */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  a,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Page transitions - Tai Chi appropriate */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--animation-normal) var(--ease-out) forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOut var(--animation-normal) var(--ease-out) forwards;
+}
+
+/* Breathing animation for zen elements */
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 4s var(--ease-in-out) infinite;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse for loading states */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+/* Safe area insets for mobile */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+/* Utility classes for design tokens */
+.bg-background { background-color: var(--background); }
+.bg-surface-1 { background-color: var(--surface-1); }
+.bg-surface-2 { background-color: var(--surface-2); }
+.bg-surface-3 { background-color: var(--surface-3); }
+.bg-jade { background-color: var(--color-jade); }
+.bg-jade-dark { background-color: var(--color-jade-dark); }
+.bg-stone { background-color: var(--color-stone); }
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-jade { color: var(--color-jade); }
+.text-stone { color: var(--color-stone); }
+
+.border-default { border-color: var(--border); }
+.border-subtle { border-color: var(--border-subtle); }
+.border-jade { border-color: var(--color-jade); }
+
+/* Video controls overlay gradient */
+.video-gradient-bottom {
+  background: linear-gradient(
+    to top,
+    hsla(220, 15%, 8%, 0.9) 0%,
+    hsla(220, 15%, 8%, 0.6) 40%,
+    transparent 100%
+  );
+}
+
+.video-gradient-top {
+  background: linear-gradient(
+    to bottom,
+    hsla(220, 15%, 8%, 0.7) 0%,
+    transparent 100%
+  );
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chinese character watermark style (decorative only) */
+.chinese-watermark {
+  font-family: "Noto Serif SC", "Source Han Serif", serif;
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+}
